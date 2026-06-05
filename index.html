@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domanda per Vincenzo...</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e0f2fe; /* Azzurro mare */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #0284c7;
+            font-size: 26px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        #btn-yes {
+            background-color: #0ea5e9;
+            color: white;
+        }
+
+        #btn-yes:hover {
+            transform: scale(1.1);
+            background-color: #0369a1;
+        }
+
+        #btn-no {
+            background-color: #ef4444;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="question">Vincenzo vuoi venire a mare con me domani ?🤍</h1>
+        
+        <div class="buttons">
+            <button id="btn-yes" onclick="celebrate()">SÌ</button>
+            <button id="btn-no" onclick="wrongAnswer()">NO</button>
+        </div>
+    </div>
+
+    <script>
+        // Elenco delle frasi che appariranno in ordine
+        const phrases = [
+            "Risposta sbagliata! Riprova... 😜",
+            "Dai Vincenzo, guarda che c'è un bel sole! ☀️",
+            "Sicuro sicuro? Pensaci bene! 🤔",
+            "Ma come no?! Guarda che mi offendo! 🥺",
+            "Non fare il difficile, premi quel pulsante azzurro! 🌊",
+            "Niente da fare, oggi non puoi dire di no! Ma ti pare? 😂",
+            "Ok, ora stai esagerando. Clicca SÌ! ❤️"
+        ];
+        
+        let phraseIndex = 0;
+
+        function wrongAnswer() {
+            // Mostra la frase corrente dentro la finestrella popup
+            alert(phrases[phraseIndex]);
+            
+            // Passa alla frase successiva per il prossimo clic
+            if (phraseIndex < phrases.length - 1) {
+                phraseIndex++;
+            }
+        }
+
+        function celebrate() {
+            const card = document.querySelector('.card');
+            card.innerHTML = `
+                <h1 style="font-size: 30px; color: #0284c7;">Sììì! Prepara il costume! 🌊☀️🏖️</h1>
+                <p style="font-size: 18px; color: #334155;">Non vedo l'ora! 🥰</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
